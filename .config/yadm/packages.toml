@@ -65,6 +65,14 @@ packages=[
     "rime-pinyin-zhwiki"
 ]
 
+[system.voice]
+on = 0b100
+packages=[
+    "voxtype-bin",
+    ["wtype", "Wayland typing driver for voxtype"],
+    ["wl-clipboard", "Wayland clipboard driver for voxtype"],
+]
+
 [system.windows]
 on = 0b100
 packages=[

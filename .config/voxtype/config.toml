@@ -1,0 +1,74 @@
+# ~/.config/voxtype/config.toml
+
+engine = "gguf"
+state_file = "auto"
+
+[hotkey]
+# Triggered via compositor keybindings (`voxtype record`)
+enabled = false
+
+[audio]
+device = "default"
+sample_rate = 16000
+# Allow longer toggle recordings (default: 60s)
+max_duration_secs = 180
+pause_media = true
+keep_failed_recordings = true
+
+[audio.feedback]
+enabled = true
+theme = "subtle"
+volume = 0.7
+
+[gguf]
+architecture = "qwen3_asr"
+model = "Qwen3-ASR-1.7B-Q8_0.gguf"
+# Primary Chinese with mixed English; use "auto" for full-English dictation
+language = "zh"
+gguf_backend = "vulkan"
+on_demand_loading = false
+
+[vad]
+enabled = true
+backend = "energy"
+threshold = 0.5
+min_speech_duration_ms = 100
+
+[output]
+# Atomic clipboard paste avoids IME interference and CJK first-char drops
+mode = "paste"
+fallback_to_clipboard = true
+# Explicit shift+insert avoids Ctrl+V conflicts in Emacs (evil-visual-block)
+paste_keys = "shift+insert"
+restore_clipboard = true
+restore_clipboard_delay_ms = 200
+# Requires input group; waits for modifier keys to release before pasting
+wait_for_modifier_release = true
+modifier_release_timeout_ms = 750
+
+[output.notification]
+on_recording_start = false
+on_recording_stop = false
+# Suppress per-dictation notifications (OSD shows live state)
+on_transcription = false
+on_no_speech = true
+
+[text]
+# Keep native punctuation; disable English-oriented rewrite rules
+spoken_punctuation = false
+filter_filler_words = false
+collapse_restarts = false
+repair_sentence_breaks = false
+format_numbers = false
+# replacements = { "vox type" = "voxtype", "hypr land" = "Hyprland" }
+
+[osd]
+# "auto" selects Quickshell when available
+frontend = "auto"
+layout = "compact"
+
+[history]
+enabled = true
+retention_days = 30
+record_app = true
+record_window_title = false
