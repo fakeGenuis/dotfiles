@@ -83,14 +83,15 @@ packages=[
 ]
 
 [system.monitor]
-on = 0b000
+on = 0b100
 packages=[
-    "cpupower-gui",
+    "cpupower",
     "dmidecode",
     "hdparm",
     "smartmontools",
     "turbostat",
-    "hwinfo"
+    "hwinfo:000",
+    "mtr",
 ]
 
 [desktop]
@@ -99,9 +100,10 @@ on = 0b110
 [desktop.dms]
 packages = [
     "dux-shell",
-    "python-pywal",
-    "python-pywalfox-librewolf",
-    "matugen"
+    "matugen",
+    ["adw-gtk-theme", "dms GTK colors"],
+    ["qt6ct-kde", "dms QT colors"],
+    ["tuned-ppd", "power-profiles-daemon", "power profiles"],
 ]
 
 [desktop.niri]
@@ -118,8 +120,6 @@ packages = [
 directory="~/.config/hypr/"
 packages = [
     "hyprland",
-    ["adw-gtk-theme", "dms GTK colors"],
-    ["qt6ct-kde", "dms QT colors"]
 ]
 
 [desktop.xorg]
@@ -277,6 +277,8 @@ packages=["cups", "hplip"]
 packages=[
     "base-devel",
     "python",
+    "python-pipenv",
+    "python-pipx",
     "git",
     "openssh",
     "paru"
@@ -285,18 +287,12 @@ packages=[
 [dev.shell]
 packages=[
     "fish",
-    "wget",
-    "bc",
-    "jq",
-    "tmux",
-    ["xcape", "CapsLK as Esc in wsl"],
     "starship",
-    "python-pipenv",
-    "python-pipx",
+    "fish-done",
     "direnv",
     "zoxide",
-    "fish-done",
-    "xorg-xdpyinfo"
+    "tmux",
+    ["xcape:001", "CapsLK as Esc in wsl"],
 ]
 
 [dev.editors]
@@ -306,9 +302,7 @@ packages=["emacs-wayland", "fd", "ripgrep"]
 [dev.ai]
 packages=[
     "cc-switch-bin",
-    "claude-code",
     "openai-codex",
-    "opencode",
     "deepseek-harness-bin",
     "grok-build",
     "antigravity-cli",
@@ -399,10 +393,12 @@ packages=[
     "gdu-bin",
     "man-db",
     "fastfetch",
+    "wget",
+    "bc",
+    "jq",
     ["openbsd-netcat", "ssh using http tunnel using =nc="],
     "zip",
     "7zip",
-    "proxychains-ng",
     "trash-cli",
     "unrar",
     "unzip",
@@ -412,7 +408,6 @@ packages=[
 [tools.packaging]
 packages=[
     "expac",
-    "pacfinder",
     ["pacman-contrib", "=checkupdates, paccache="],
     "rebuild-detector",
 ]
@@ -420,7 +415,7 @@ packages=[
 [tools.remote]
 on = 0b110
 packages=[
-    "deskflow",
+    "deskflow:010",
     "reframe",
     "remmina"
 ]
@@ -434,7 +429,7 @@ packages=[
     "crazydiskinfo",
     "kdiskmark",
     "nvme-cli",
-    "s-tui"
+    "s-tui",
 ]
 
 [local]
