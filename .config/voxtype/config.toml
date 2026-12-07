@@ -25,8 +25,9 @@ architecture = "qwen3_asr"
 model = "Qwen3-ASR-1.7B-Q8_0.gguf"
 # Primary Chinese with mixed English; use "auto" for full-English dictation
 language = "zh"
-gguf_backend = "vulkan"
+gguf_backend = "cpu_accel"
 on_demand_loading = false
+threads = 12
 
 [vad]
 enabled = true
